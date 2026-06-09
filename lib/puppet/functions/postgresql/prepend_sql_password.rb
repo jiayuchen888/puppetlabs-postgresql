@@ -10,6 +10,7 @@ Puppet::Functions.create_function(:'postgresql::prepend_sql_password') do
     return_type 'String'
   end
   def default_impl(password)
-    "ENCRYPTED PASSWORD '#{password}'"
+    pwd = password.respond_to?(:unwrap) ? password.unwrap : password
+    "ENCRYPTED PASSWORD '#{pwd}'"
   end
 end
